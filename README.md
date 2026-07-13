@@ -18,7 +18,7 @@ Downstream sub-studies:
 |---|---|---|
 | **QSIR semi-quantification** | Predicted ionization efficiency (IE) model (CatBoost) for concentration estimation without standards | [`04_qsir_semiquant/`](04_qsir_semiquant) |
 | **Environmental risk assessment (ERA)** | Risk quotient (RQ) calculation and figures | [`05_era_risk_assessment/`](05_era_risk_assessment) |
-| **Chemometric analysis** | PCA + PLS-DA | [`06_ml_prioritization/`](06_chemometrics) |
+| **Chemometric analysis** | PCA + PLS-DA | [`06_chemometrics/`](06_chemometrics) |
 | **Figures** | Shared plotting scripts (Hohrenk-style intersection figure, heatmaps, etc.) | [`07_figures/`](07_figures) |
 
 
