@@ -1,4 +1,4 @@
-# Non-Target Screening of Landfill Leachate: Software Workflow Comparison, QSIR Semi-Quantification, Dhemometrics, and Environmental Risk Assessment
+# Non-Target Screening of Landfill Leachate: Software Workflow Comparison, QSIR Semi-Quantification, Chemometrics, and Environmental Risk Assessment
 
 Code repository accompanying the manuscript entitled From software choice to environmental risk assessment: non‑target LC‑HRMS workflow comparison, prioritization and ionization‑efficiency‑based semi‑quantification of landfill leachate contaminants by Lelouda-Athanasia Koronaiou, Vasileios Alampanos, Dimitri Abrahamsson, Dimitra A. Lambropoulou1. The manuscript is focused comparing four non-target analysis (NTA) workflows applied to 11 monthly SPE-extracted landfill leachate samples analyzed by LC-HRMS (Thermo Orbitrap, positive and negative ionization, DDA).
 
