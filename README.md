@@ -8,10 +8,9 @@ Four independent NTA workflows were run on the same raw data and compared, then 
 
 | Workflow | Description | Folder |
 |---|---|---|
-| **WF1** | Compound Discoverer |   |
 | **WF2** | patRoon 3.0 (R), Sets workflow — SIRIUS 6 + MetFrag (PubChemLite) + MoNA | [`01_workflow2_patRoon/`](01_workflow2_patRoon) |
 | **WF3** | MS-DIAL 5 + SIRIUS 6.3.7 (full pipeline: formulas, ZODIAC, fingerprints, CANOPUS, structures) | [`02_workflow3_msdial_sirius/`](02_workflow3_msdial_sirius) |
-| **WF4** | Compound Discoverer + CFM-ID-predicted spectral libraries | [`03_workflow4_CD_CFMID/`](03_workflow4_CD_CFMID) |
+| **WF3 and WF4** | CFM-ID-predicted spectral libraries | [`04_cfmid_library_building/`](04_cfmid_library_building) |
 
 Downstream sub-studies:
 
