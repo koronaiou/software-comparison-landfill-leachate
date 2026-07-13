@@ -1,6 +1,6 @@
 # Environmental Risk Assessment (ERA)
 
-Risk quotient (RQ) calculation itself was done in Excel (see manuscript Materials & Methods for the RQmax/RQmean/PNEC methodology) — no script for that step. This folder contains one Python notebook: a post-hoc dedup step applied to the RQ-annotated consensus feature table.
+Risk quotient (RQ) calculation itself was done in Excel (see manuscript Materials & Methods for the RQmax/RQmean/PNEC methodology)
 
 ## `ppm_grouping.ipynb`
 
@@ -15,7 +15,6 @@ Two-part notebook. Takes `consensus_features.xlsx` (must already contain `neutra
 
 **Part 2 — Deduplicate by highest RQmax (cells 14–18):**
 - Within each `group_mz`, keeps only the row with the highest `RQmax` (ties broken by original row order).
-- **`BYPASS_GROUPS`** — a hardcoded list of specific `group_mz` numbers whose rows are all kept regardless of RQmax (used for cases requiring manual override — e.g. genuine isomers within 5 ppm that shouldn't be collapsed into one row). **This list (`[3, 6, 13, 15, 39, 53, 95, 111, 121]`) is specific to the exact `consensus_features.xlsx` used in this run** — if the consensus table changes (new features, re-curation, etc.), group numbers will shift and this list needs to be re-derived by re-inspecting the grouped output, not reused as-is.
 - Includes a preview cell showing the winning row for the first 5 multi-row groups, for manual QC before trusting the output.
 - Output: `consensus_features_grouped_deduplicated.xlsx`.
 
@@ -32,7 +31,6 @@ and the dedup config further down:
 ```python
 COL_RQMAX         = "RQmax"
 OUTPUT_FILE_DEDUP = "consensus_features_grouped_deduplicated.xlsx"
-BYPASS_GROUPS     = [...]   # re-derive per run, see note above
 ```
 Run top to bottom; check the preview cells before trusting the final output.
 
