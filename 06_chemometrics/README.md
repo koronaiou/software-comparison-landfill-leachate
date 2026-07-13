@@ -39,10 +39,7 @@ python pca_plsda_pipeline_v2.py --input pca_input.xlsx --n_top 200 --vip_thresho
    - VIP bar chart for features above threshold, capped at top 60 for readability, color-coded (red ≥2.0, orange 1.5–2.0, blue below) (`05_plsda_vip_above{threshold}.png`)
 5. **Summary** — prints feature/sample counts, zeros imputed, PC1–3 variance and cumulative, VIP counts at 1.5 and 2.0.
 
-### Visual encoding (shared between PCA and PLS-DA score plots)
-- **Color** = cold/warm period — `#234C6A` (Cold), `#4B1426` (Warm)
-- **Shape** = meteorological season — square (Winter), circle (Spring), triangle (Summer), diamond (Autumn)
-- Each point is annotated with its month name.
+
 
 ### VIP calculation
 Implemented manually (not via a library) following the standard formula:
@@ -59,6 +56,3 @@ pip install numpy pandas matplotlib scikit-learn openpyxl
 
 ---
 
-## Missing from this folder
-
-Per project notes, a companion script **`heatmap_plsda.py`** builds a dual-chamber hierarchical clustermap of the VIP-selected compounds from this pipeline's output (`sns.clustermap`, Ward/Euclidean clustering, VIP + NTA-workflow-origin sidebars, ID-level star/circle symbols for Level 2a/2b, twin vertical colorbars) — not yet uploaded. Add it here alongside this script once available; it's the natural Step 2 of this chemometrics folder (PCA/PLS-DA → heatmap of the VIP-selected hits).
