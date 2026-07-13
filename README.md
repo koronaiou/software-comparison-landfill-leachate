@@ -1,6 +1,6 @@
 # Non-Target Screening of Landfill Leachate: Software Workflow Comparison, QSIR Semi-Quantification, Chemometrics, and Environmental Risk Assessment
 
-Code repository accompanying the manuscript entitled From software choice to environmental risk assessment: non‑target LC‑HRMS workflow comparison, prioritization and ionization‑efficiency‑based semi‑quantification of landfill leachate contaminants by Lelouda-Athanasia Koronaiou, Vasileios Alampanos, Dimitri Abrahamsson, Dimitra A. Lambropoulou1. The manuscript is focused comparing four non-target analysis (NTA) workflows applied to 11 monthly SPE-extracted landfill leachate samples analyzed by LC-HRMS (Thermo Orbitrap, positive and negative ionization, DDA).
+Code repository accompanying the manuscript entitled From software choice to environmental risk assessment: non‑target LC‑HRMS workflow comparison, prioritization and ionization‑efficiency‑based semi‑quantification of landfill leachate contaminants. The manuscript is focused comparing four non-target analysis (NTA) workflows applied to 11 monthly SPE-extracted landfill leachate samples analyzed by LC-HRMS (Thermo Orbitrap, positive and negative ionization, DDA).
 
 ## Project overview
 
@@ -17,7 +17,7 @@ Downstream sub-studies:
 | Sub-study | Description | Folder |
 |---|---|---|
 | **QSIR semi-quantification** | QSIR model (CatBoost) predicting ionization efficiency for semi-quantification without authentic standards | [`04_qsir_semiquant/`](04_qsir_semiquant) |
-| **Environmental risk assessment (ERA)** | Environmental risk assessment — post-hoc mass-accuracy grouping/deduplication of the RQ-annotated consensus table | [`05_era/`](05_era) |
+| **Environmental risk assessment (ERA)** | Environmental risk assessment based deduplication — post-hoc mass-accuracy grouping/deduplication of the RQ-annotated consensus table | [`05_era/`](05_era) |
 | **Chemometric analysis** | PCA + PLS-DA seasonal discrimination analysis | [`06_chemometrics/`](06_chemometrics) |
 
 
