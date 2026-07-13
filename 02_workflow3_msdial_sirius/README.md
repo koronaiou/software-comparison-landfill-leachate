@@ -136,8 +136,3 @@ pip install pandas numpy openpyxl
 
 ---
 
-## Known gotchas (worth keeping in the README so they don't get rediscovered)
-
-- **SMILES sourcing bug:** downstream, if a Level sheet's `SMILES` column is empty for a row, code that reads `chem_ids()` from this output can silently fall back to `SIRIUS_SMILES` — meaning SIRIUS's predicted structure can override the winning library annotation's identity in later consensus matching. Always verify `SMILES`/`INCHIKEY` are populated from the correct source (MS-DIAL library hit) before using these files downstream, or run an explicit correction pass (OPSIN name→SMILES + InChIKey-2D cross-check) on residual empty rows.
-- **SIRIUS export:** always export SIRIUS results without score pre-filtering — pre-filtering discards structurally valuable lower-scoring hits that these scripts still want to see (e.g. for the `SIRIUS_rescued` calculation).
-- Paths in all four scripts are hardcoded Windows paths (`C:\Users\User\...`) — edit them at the top of each file before running; there's no CLI/config-file argument parsing.
