@@ -88,28 +88,4 @@ Applies the saved `ie_model_catboost.joblib` to new (non-calibration) NTA compou
 
 This is the origin of the documented formula: **`sample concentration = area / predicted_slope / CF (CF=8)`**.
 
----
 
-## Known issues
-
-- **`IE_predicition_models.ipynb`, Cell 10:** the y-randomization comparison print statement hardcodes stale literal values (`"Real model: RMSE=0.333 R²=0.555"`) that don't match the actual test-set result from Cell 9 (RMSE=0.253, R²=0.675) — and the same stale `0.333` literal is reused in the "x better" ratio calculation, making that number wrong too. **Fix:** compute `real_rmse`/`real_r2` from `yte`/`pte` immediately before the print block (both already in scope from Cell 9) and reference the variables instead of hardcoded numbers:
-  ```python
-  real_rmse = float(np.sqrt(np.mean((yte - pte) ** 2)))
-  real_r2   = r2_score(yte, pte)
-
-  print(f"\n  Mean shuffled:  RMSE={np.mean(yr_rmse):.3f}  R²={np.mean(yr_r2):.3f}")
-  print(f"  Real model:     RMSE={real_rmse:.3f}                R²={real_r2:.3f}")
-  print(f"  Ratio (real/shuffled RMSE): {real_rmse/np.mean(yr_rmse):.2f}x better")
-  ```
-  (Cell 11 recomputes the same two values locally for its plot — harmless duplication, but could be simplified to reuse Cell 10's variables once this fix is in.)
-
-- **`descriptors_only.ipynb`, Cell 16:** `MODEL_OUT` is referenced (`joblib.load(MODEL_OUT)`) three lines before it's actually assigned later in the same cell. Move the `MODEL_OUT = "ie_model_catboost.joblib"` assignment above its first use.
-
-- **`descriptors_only.ipynb`, Cell 17 — delete entirely.** This cell is fully working code, not broken — but it's dead weight, superseded by Cell 18 (`Cell C (fixed)`). It assumes `nta_compounds.xlsx` has a single `"area"` column, but the actual data has monthly areas in a separate file (`nta_compounds_areas.xlsx`), so its `if "area" in nta.columns` check is always `False` in practice: it falls into the `else` branch, writes an all-NaN `concentration` column to `nta_predictions.xlsx`, and re-runs `predict_new()` a second time for no benefit. Cell 18 then immediately overwrites that same output file with the correct monthly-area-based calculation, so the final result isn't corrupted — but Cell 17 is confusing to anyone reading the notebook (it looks like the real concentration path but isn't) and safe to remove outright, since nothing downstream depends on anything it defines.
-
-- **`descriptors_only.ipynb`, Cell 13:** ends with a dead line, `base_path = os.path.join(...) if os.path.exists(...) else os`, which assigns the `os` module itself in the fallback branch. `base_path` is never referenced afterward — safe to delete.
-
-- PFAS compounds and two specific structural outliers are excluded from NI validation via hardcoded name lists (`PFAS_NAMES`, `STRUCTURAL_OUTLIERS`) — fine for a one-off analysis, but if the compound library changes, these lists need manual updating; they won't auto-detect new PFAS entries.
-
-## Not included in this repo
-`Master_Compound_Library.xlsx`, `nta_compounds.xlsx`, `nta_compounds_areas.xlsx` — project-specific data files, not third-party, but also not code; keep as your own local/private data rather than committing (or commit if you're fine with them being public — your call, unlike the WF2/WF4 external databases these are entirely your own data).
