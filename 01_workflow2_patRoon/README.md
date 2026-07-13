@@ -4,7 +4,7 @@
 
 ```
 1. fix_mona_precursor.py   → one-time fix of the curated MoNA MSP library
-2. landfill_leachate.R     → Script 1: full patRoon 3.0 Sets workflow → merged "final" table
+2. landfill_leachate_patRoon.R     → Script 1: full patRoon 3.0 Sets workflow → merged "final" table
 3. nta_data_analysis.R     → Script 2: scoring, ID levels, dedup, export
 ```
 
@@ -15,11 +15,11 @@
 Adds missing `Precursor_type`/`PrecursorMZ` fields to the curated MoNA spectral library, derived from `Ion_mode` + `ExactMass` (`[M+H]+`/ExactMass+1.007276 for positive, `[M-H]-`/ExactMass−1.007276 for negative). Required because patRoon's `loadMSLibrary()` needs these fields for spectral matching, but the curation step upstream doesn't add them. Records that already have `Precursor_type` are left untouched.
 
 - **Input:** `MoNA_curated.msp` (output of an earlier curation notebook, not in this repo)
-- **Output:** `MoNA_curated_with_precursor.msp` — this is the file `landfill_leachate.R` actually loads; the raw curated file is never edited in place
+- **Output:** `MoNA_curated_with_precursor.msp` — this is the file `landfill_leachate_patRoon.R` actually loads; the raw curated file is never edited in place
 - **Run:** edit `input_msp`/`output_msp` at the top, then `python fix_mona_precursor.py`
 - **Dependencies:** none — standard library only (`re`, `os`)
 
-## `landfill_leachate.R` (Script 1)
+## `landfill_leachate_patRoon.R` (Script 1)
 
 Full patRoon 3.0 Sets workflow (positive + negative combined) from raw mzML through to a merged annotation table: XCMS feature finding → grouping/filtering → MS² peak lists → SIRIUS 6 formula generation (via a custom wrapper, `generateFormulasSIRIUS6()` — patRoon 3.0's built-in caller doesn't support SIRIUS 6's output format) → MetFrag/PubChemLite + PubChem fallback → MoNA library search → merged into `final` with quality flags (`formula_match_SIRIUS`, `tools_agree`, `possible_isomer`). Saves `final` (RDS + CSV) plus all intermediate patRoon objects.
 
@@ -62,6 +62,6 @@ The following are large third-party files or machine-specific config, intentiona
 | `PubChemLite_exposomics_20260424.csv` | Large third-party database export | [PubChemLite on Zenodo](https://zenodo.org/communities/pubchemlite) — note the version/date in the filename you use |
 | MetFrag CLI jar | Third-party tool binary | [MetFrag download page](https://ipb-halle.github.io/MetFrag/projects/metfragcl/) |
 | Raw MoNA MSP export | Large third-party database export | [MoNA (MassBank of North America)](https://mona.fiehnlab.ucdavis.edu/downloads) |
-| `.Rprofile` / tool-path config | Machine-specific paths (`patRoon.path.SIRIUS`, `patRoon.path.MetFragCL`, `patRoon.path.pwiz`, `patRoon.path.MetFragPubChemLite`) | Set locally per the `options(...)` lines commented at the top of `landfill_leachate.R` |
+| `.Rprofile` / tool-path config | Machine-specific paths (`patRoon.path.SIRIUS`, `patRoon.path.MetFragCL`, `patRoon.path.pwiz`, `patRoon.path.MetFragPubChemLite`) | Set locally per the `options(...)` lines commented at the top of `landfill_leachate_patRoon.R` |
 
 If someone else needs to reproduce this pipeline, they'll need to source these four themselves and point the `options(patRoon.path.*)` calls (and the `input_msp`/`workPath` variables) at their own local copies.
