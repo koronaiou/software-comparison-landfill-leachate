@@ -5,7 +5,7 @@ Builds the CFM-ID-predicted MSP spectral libraries used for compound annotation.
 ## Pipeline order
 
 ```
-1. precursor_extrraction.ipynb   → extract MS2 precursors, match to NORMAN SusDat, build CFM-ID input, parse CFM-ID output into MSP (leachate library)
+1. precursor_extraction.ipynb   → extract MS2 precursors, match to NORMAN SusDat, build CFM-ID input, parse CFM-ID output into MSP (leachate library)
 2. merge_FAIR_TPs_data.ipynb     → prepare the FAIR TPs compound list before running it through CFM-ID separately
 3. (external) run CFM-ID on both compound lists — not scripted, see note below
 4. fix_cfmid_msp_for_msdial.py   → (in 03_workflow3_msdial_sirius/) fixes the resulting MSPs for MS-DIAL import
@@ -13,7 +13,7 @@ Builds the CFM-ID-predicted MSP spectral libraries used for compound annotation.
 
 ---
 
-## `precursor_extrraction.ipynb`
+## `precursor_extraction.ipynb`
 
 The larger of the two notebooks — covers extraction through to a finished MSP library for the NORMAN-suspect ("leachate") side, run once per polarity (PI/NI).
 
@@ -60,18 +60,3 @@ pip install pandas
 - `FAIR_TPs.csv`, `info_FAIR_TPs.csv` (FAIR TPs database export)
 - `FAIR_TPs_with_mol.csv` (output of an earlier, not-yet-uploaded MOL-generation step — same pattern as step 8 above, just applied to the TPs list instead of the NORMAN suspects)
 - CFM-ID predictions in `cfmid_runner/myout_FAIR_TPs_PI/` and `myout_FAIR_TPs_NI/`
-
----
-
-## Not included in this repo (by design)
-
-| Item | Why excluded | Where to get it |
-|---|---|---|
-| Raw `.mzML` files | Large instrument data | Your local raw data archive |
-| `susdat_2025-06-03-092022_MSreadySMILES.csv` | Large third-party database export | [NORMAN SusDat](https://www.norman-network.com/nds/susdat/) |
-| `FAIR_TPs.csv` / `info_FAIR_TPs.csv` | Third-party transformation product database | [FAIR TPs database](https://fair-tps.charite.de/) (check current access route) |
-| CFM-ID itself, and its raw prediction output folders | CFM-ID is a separate tool run outside these notebooks; its output is large (one file per compound × 3 energies × 2 polarities) | [CFM-ID](https://cfmid.wishartlab.com/) — CLI or web service |
-
-## Suggested next step for this pipeline specifically
-
-The actual CFM-ID invocation (step 5 in `precursor_extrraction.ipynb`) isn't captured in either notebook — it looks like it was run outside Python (command line or the CFM-ID web tool) directly against `PI_CFMID_input.txt`/`NI_CFMID_input.txt`. If you have the exact command or config used to run it, worth adding a short `run_cfmid.sh`/note so the pipeline is fully reproducible end-to-end rather than having a manual gap in the middle.
