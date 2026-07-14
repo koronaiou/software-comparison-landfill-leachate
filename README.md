@@ -2,6 +2,9 @@
 
 Code repository accompanying the manuscript entitled From software choice to environmental risk assessment: non‑target LC‑HRMS workflow comparison, prioritization and ionization‑efficiency‑based semi‑quantification of landfill leachate contaminants. The manuscript is focused comparing four non-target analysis (NTA) workflows applied to 11 monthly SPE-extracted landfill leachate samples analyzed by LC-HRMS (Thermo Orbitrap, positive and negative ionization, DDA).
 
+<img width="1328" height="531" alt="graphical abstract" src="https://github.com/user-attachments/assets/388046c8-7629-46b1-b6e6-d79fc7490b28" />
+
+
 ## Project overview
 
 Four independent NTA workflows were run on the same raw data and compared, then merged into a consensus feature table used for semi-quantification, ML-based prioritization, and environmental risk assessment:
