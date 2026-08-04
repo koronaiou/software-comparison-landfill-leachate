@@ -2,13 +2,13 @@
 
 Unsupervised (PCA) and supervised (PLS-DA) chemometric analysis of the consensus feature table across the 11 monthly samples, used to identify which compounds drive seasonal/cold-warm separation in the dataset.
 
-## `pca_plsda_pipeline_v2.py`
+## `pca_plsda_pipeline.py`
 
-Single command-line script, no notebook. This is the **v2** version — season assignments were revised from a straight meteorological cold/warm split based on where samples actually fell in PCA score space: March was moved from Cold to Warm and September from Warm to Cold (see `PERIOD_MAP`), which changed the VIP-selected compound count from 44 (v1) to 59 (v2).
+Single command-line script, no notebook. .
 
 ### Usage
 ```bash
-python pca_plsda_pipeline_v2.py --input pca_input.xlsx --n_top 200 --vip_threshold 1.5
+python pca_plsda_pipeline.py --input pca_input.xlsx --n_top 200 --vip_threshold 1.5
 ```
 
 | Argument | Default | Meaning |
